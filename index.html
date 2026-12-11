@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Blog Tech</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: white;
+}
+header {
+  background: #17243a;
+  padding: 25px;
+  text-align: center;
+  color: #38bdf8;
+}
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 25px;
+}
+article {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #334155;
+}
+h2 {
+  color: #38bdf8;
+}
+p {
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+button {
+  background: #334155;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+  font-size: 16px;
+}
+.like.ativo {
+  background: #16a34a;
+}
+.dislike.ativo {
+  background: #dc2626;
+}
+button:hover {
+  opacity: 0.8;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #17243a;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💻 Meu Blog Tech</h1>
+  <p>Tecnologia, programação e games</p>
+</header>
+
+<main>
+  <h1>Explore o mundo da tecnologia</h1>
+  <p>Conheça novidades e curiosidades do universo digital.</p>
+
+  <article>
+    <h2>🤖 Inteligência Artificial</h2>
+    <p>A inteligência artificial está transformando a maneira como estudamos, trabalhamos e utilizamos a tecnologia no cotidiano.</p>
+    <button class="like" onclick="votar(1,1)">👍 Like <span id="l1">0</span></button>
+    <button class="dislike" onclick="votar(1,-1)">👎 Dislike <span id="d1">0</span></button>
+  </article>
+
+  <article>
+    <h2>🌐 Programação Web</h2>
+    <p>HTML, CSS e JavaScript são ferramentas fundamentais para desenvolver sites modernos, interativos e responsivos.</p>
+    <button class="like" onclick="votar(2,1)">👍 Like <span id="l2">0</span></button>
+    <button class="dislike" onclick="votar(2,-1)">👎 Dislike <span id="d2">0</span></button>
+  </article>
+
+  <article>
+    <h2>🎮 Mundo Gamer</h2>
+    <p>Processadores, placas de vídeo e memória RAM são componentes importantes para melhorar o desempenho nos jogos.</p>
+    <button class="like" onclick="votar(3,1)">👍 Like <span id="l3">0</span></button>
+    <button class="dislike" onclick="votar(3,-1)">👎 Dislike <span id="d3">0</span></button>
+  </article>
+</main>
+
+<footer>
+  Meu Blog Tech © 2026 | Projeto Alura
+</footer>
+
+<script>
+function atualizar(id) {
+  let voto = Number(localStorage.getItem("voto" + id) || 0);
+  let like = document.getElementById("l" + id);
+  let dislike = document.getElementById("d" + id);
+
+  like.textContent = voto === 1 ? 1 : 0;
+  dislike.textContent = voto === -1 ? 1 : 0;
+
+  like.parentElement.classList.toggle("ativo", voto === 1);
+  dislike.parentElement.classList.toggle("ativo", voto === -1);
+}
+
+function votar(id, tipo) {
+  let anterior = Number(localStorage.getItem("voto" + id) || 0);
+  let novo = anterior === tipo ? 0 : tipo;
+  localStorage.setItem("voto" + id, novo);
+  atualizar(id);
+}
+
+[1, 2, 3].forEach(atualizar);
+</script>
+
+</body>
+</html>
